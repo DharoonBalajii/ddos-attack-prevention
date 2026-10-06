@@ -1,0 +1,14 @@
+{
+  "name": "ddos-lab-server",
+  "version": "1.0.0",
+  "description": "Local test server + APAD adaptive defense layer for the DDoS Attack Simulation and Network Defense Lab",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

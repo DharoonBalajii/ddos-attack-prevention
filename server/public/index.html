@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>APAD Console — DDoS Attack Simulation &amp; Network Defense Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-id">
+    <span class="topbar-mark">APAD</span>
+    <span class="topbar-sub">Adaptive Protocol-Aware DDoS Defense — Console</span>
+  </div>
+  <div class="topbar-readouts">
+    <div class="readout">
+      <span class="readout-label">target</span>
+      <span class="readout-value" id="r-target">127.0.0.1</span>
+    </div>
+    <div class="readout">
+      <span class="readout-label">uptime</span>
+      <span class="readout-value" id="r-uptime">00:00:00</span>
+    </div>
+    <div class="readout">
+      <span class="readout-label">host cpu</span>
+      <span class="readout-value" id="r-cpu">—</span>
+    </div>
+    <button class="arm-toggle" id="arm-toggle" type="button" aria-pressed="true">
+      <span class="arm-dot" id="arm-dot"></span>
+      <span id="arm-label">APAD ARMED</span>
+    </button>
+  </div>
+</header>
+
+<main class="deck">
+
+  <section class="grid-protocols" id="protocol-grid" aria-label="Protocol telemetry">
+    <!-- protocol cards injected by app.js -->
+  </section>
+
+  <section class="console-split">
+    <div class="panel attack-panel">
+      <h2 class="panel-title">Traffic Generator <span class="panel-title-note">— targets 127.0.0.1 only</span></h2>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">pattern</span>
+          <select id="attack-type" class="field-select">
+            <option value="normal">Normal baseline</option>
+            <option value="http" selected>HTTP flood</option>
+            <option value="tcp">TCP connection flood</option>
+            <option value="udp">UDP flood</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">rate <em id="rate-val">150</em>/s</span>
+          <input type="range" id="attack-rate" min="5" max="600" value="150" class="field-range" />
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">duration <em id="dur-val">20</em>s</span>
+          <input type="range" id="attack-duration" min="5" max="60" value="20" class="field-range" />
+        </label>
+        <label class="field">
+          <span class="field-label">concurrency <em id="conc-val">30</em></span>
+          <input type="range" id="attack-concurrency" min="1" max="100" value="30" class="field-range" />
+        </label>
+      </div>
+
+      <div class="field-row actions">
+        <button class="btn btn-primary" id="attack-start" type="button">Launch</button>
+        <button class="btn btn-ghost" id="attack-stop" type="button">Stop all</button>
+      </div>
+
+      <div class="running-list" id="running-list" aria-live="polite">
+        <p class="empty-note">No traffic generators running.</p>
+      </div>
+    </div>
+
+    <div class="panel defense-panel">
+      <h2 class="panel-title">APAD Decision Log</h2>
+      <div class="ladder-row" id="ladder-row"></div>
+      <div class="log-feed" id="log-feed" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer class="protocol-strip">
+    <span>TCP · RFC 9293</span><span class="dot">·</span>
+    <span>UDP · RFC 768</span><span class="dot">·</span>
+    <span>IPv4 · RFC 791</span><span class="dot">·</span>
+    <span>ICMP · RFC 792</span><span class="dot">·</span>
+    <span>HTTP · RFC 9110</span><span class="dot">·</span>
+    <span>HTTPS · RFC 9110 + TLS 1.3 (RFC 8446)</span>
+  </footer>
+
+</main>
+
+<template id="protocol-card-template">
+  <article class="card" data-protocol="">
+    <div class="card-head">
+      <span class="card-layer"></span>
+      <h3 class="card-name"></h3>
+      <span class="card-rfc"></span>
+    </div>
+    <div class="card-primary">
+      <span class="card-primary-value">0</span>
+      <span class="card-primary-unit"></span>
+    </div>
+    <canvas class="card-scope" width="300" height="64"></canvas>
+    <div class="card-stats"></div>
+    <div class="card-ladder">
+      <div class="ladder-seg" data-level="1"></div>
+      <div class="ladder-seg" data-level="2"></div>
+      <div class="ladder-seg" data-level="3"></div>
+      <span class="ladder-label">MONITOR</span>
+    </div>
+  </article>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
